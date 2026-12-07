@@ -1,0 +1,20 @@
+# Bounded CPU optimization check. This is not a paper training configuration.
+model:
+  objective: jit
+  width: 32
+  depth: 1
+  heads: 4
+  dino_depth: 1
+  dino_heads: 4
+  dino_dim: 16
+verification: true
+warmup: 1
+peak_lr: 1.0e-4
+batch_size: 1
+accumulation: 1
+global_batch: 1
+steps: 3
+threads: 2
+bf16: false
+rotation: true
+save_every: 1

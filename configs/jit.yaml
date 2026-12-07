@@ -1,0 +1,21 @@
+# Train JiT from random initialization. This is the default recipe.
+model:
+  objective: jit
+batch_size: 40
+accumulation: 2
+global_batch: 640
+steps: 191134
+warmup: 2000
+peak_lr: 1.0e-4
+# Whole-update visual dropout, so the model also predicts without RGB.
+# Scale this with `steps` if you shorten the run; null disables it.
+dino_dropout_start: 161700
+# One fixed data mixture. Set an integer step to downweight rigid data from
+# there onward, as the original run did.
+rigid_switch: null
+workers: 8
+threads: 2
+bf16: true
+rotation: true
+save_every: 454
+membership: training-order.json.gz
